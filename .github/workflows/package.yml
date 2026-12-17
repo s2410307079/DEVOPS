@@ -1,6 +1,6 @@
-name: Release Pipeline
+name: Package Pipeline
 
-run-name: Release triggered by ${{ github.actor }} 🏷️
+run-name: Package triggered by ${{ github.actor }} 🏷️
 
 on:
   push:
@@ -16,6 +16,7 @@ permissions:
 env:
   REGISTRY: ghcr.io
   BACKEND_IMAGE_NAME: ${{ github.repository }}-backend
+  FRONTEND_IMAGE_NAME: ${{ github.repository }}-frontend
 
 jobs:
   build-and-push-backend-image:
